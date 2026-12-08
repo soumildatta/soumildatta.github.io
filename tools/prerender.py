@@ -109,10 +109,14 @@ SECTIONS = {
     "teaching-prose": ("teaching.yml", teaching),
 }
 
+OPTIONAL = {"research-cards"}  # hidden for now; see the comment in index.html
+
 text = INDEX.read_text()
 for key, (fname, fn) in SECTIONS.items():
     pat = re.compile(rf"(<!-- prerender:{key} -->).*?(<!-- /prerender:{key} -->)", re.S)
     if not pat.search(text):
+        if key in OPTIONAL:  # section commented out in index.html
+            continue
         sys.exit(f"missing marker for {key} in index.html")
     text = pat.sub(lambda m: m.group(1) + fn(load(fname)) + m.group(2), text)
 INDEX.write_text(text)
