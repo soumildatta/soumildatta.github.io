@@ -316,6 +316,8 @@ section + section { border-top: 1px solid var(--border); }
 
 .news-text { color: var(--muted); }
 .news-text strong { color: var(--ink); font-weight: 600; }
+.news-text a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.news-text a:hover { color: var(--accent); }
 
 /* ---- research cards ---- */
 
