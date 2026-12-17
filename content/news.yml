@@ -6,6 +6,9 @@
   hidden: true
   text: 'Two first-author papers **under review**: one on sanitizing malicious LLM instructions, and one on evading model IP protections via limited fine-tuning.'
 
+- date: "Dec 2026"
+  text: '**"A Sentence Relation-Based Approach to Sanitizing Malicious Instructions"** (SONAR) accepted at **ICLR 2027**.'
+
 - date: "2026"
   text: 'Presented our [workshop paper](https://arxiv.org/abs/2612.08045) at **CoRL 2026**.'
 
