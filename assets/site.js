@@ -9,40 +9,6 @@ function toggleTheme() {
   localStorage.setItem("theme", next);
 }
 
-// adversarial perturbation of the detection label --------------------------
-(function () {
-  var label = document.getElementById("detect-label");
-  if (!label) return;
-
-  var clean = "person · 0.99";
-  var perturbed = [
-    "toaster · 0.62",
-    "avocado · 0.54",
-    "traffic light · 0.48",
-    "gibbon · 0.71",
-    "espresso · 0.33"
-  ];
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduceMotion) return;
-
-  var box = label.closest(".detect");
-  var timer = null;
-  var i = 0;
-
-  box.addEventListener("mouseenter", function () {
-    i = 0;
-    timer = setInterval(function () {
-      label.textContent = perturbed[i % perturbed.length];
-      i++;
-    }, 420);
-  });
-
-  box.addEventListener("mouseleave", function () {
-    clearInterval(timer);
-    label.innerHTML = "person&nbsp;&middot;&nbsp;0.99";
-  });
-})();
-
 // content — rendered from the YAML files in /content -----------------------
 // Edit the .yml files, not this markup. Each section below maps one file to
 // one container element via a small template function.
@@ -160,7 +126,7 @@ function toggleTheme() {
 
 // for the curious ----------------------------------------------------------
 console.log(
-  "%c⚠ adversarial input detected: you.\n%cInterested in ML security? Let's talk → https://www.linkedin.com/in/soumildatta",
+  "%cHello there.\n%cInterested in agents and robots? Let's talk → https://www.linkedin.com/in/soumildatta",
   "color:#ff5a4e;font-weight:bold;font-size:14px;font-family:monospace",
   "color:#888;font-size:12px;font-family:monospace"
 );
